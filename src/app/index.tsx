@@ -1,98 +1,90 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import Cabecalho from "@/components/Cabecalho";
+import CardFilme from "@/components/CardFilme";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+export default function App() {
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+    <View style={styles.container}>
+      <ScrollView contentContainerStyle={styles.conteudo}>
+        <Cabecalho />
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+        <Text style={styles.titulo}>Filmes em cartaz</Text>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+        <CardFilme
+          filme={{
+            nome: "Interestelar",
+            genero: "Ficção Científica",
+            imagem: require("@/assets/interestelar.png"),
+            duracao: 169,
+            horario: "19:00",
+            disponivel: true,
+          }}
+        />
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+        <CardFilme
+          filme={{
+            nome: "O Poderoso Chefão",
+            genero: "Drama",
+            imagem: require("@/assets/poderoso-chefao.jpg"),
+            duracao: 175,
+            horario: "21:00",
+            disponivel: false,
+          }}
+        />
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+        <CardFilme
+          filme={{
+            nome: "Harry Potter e a Pedra Filosofal",
+            genero: "Fantasia",
+            imagem: require("@/assets/harry-potter.jpg"),
+            duracao: 152,
+            horario: "21:00",
+            disponivel: false,
+          }}
+        />
+
+        <CardFilme
+          filme={{
+            nome: "A Origem",
+            genero: "Ação",
+            imagem: require("@/assets/a-origem.jpg"),
+            duracao: 148,
+            horario: "22:00",
+            disponivel: true,
+          }}
+        />
+
+        <Text style={styles.rodape}>CinePlay © 2026</Text>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    backgroundColor: "#121218",
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+
+  conteudo: {
+    padding: 20,
+    paddingTop: 50,
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+
+  titulo: {
+    color: "#FFFFFF",
+    fontSize: 22,
+    fontWeight: "bold",
+    marginBottom: 15,
   },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+
+  rodape: {
+    color: "#A1A1AA",
+    textAlign: "center",
+    marginTop: 20,
+    marginBottom: 20,
   },
 });
+
+
+
